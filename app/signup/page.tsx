@@ -1,3 +1,4 @@
+// fsproject/app/signup/page.tsx
 'use client';
 
 import { useState } from 'react';
@@ -20,7 +21,7 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:8080/api/auth/signup', {
+      const response = await fetch('https://api-backend-spring.onrender.com/api/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

@@ -1,3 +1,4 @@
+// fsproject/app/dashboard/page.tsx
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -59,7 +60,7 @@ export default function DashboardPage() {
   const fetchFiles = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:8080/api/files/user/${user?.userId}`);
+      const response = await fetch(`https://api-backend-spring.onrender.com/api/files/user/${user?.userId}`);
       if (response.ok) {
         const data = await response.json();
         setFiles(data);
@@ -73,7 +74,7 @@ export default function DashboardPage() {
 
   const fetchSharedFiles = async () => {
     try {
-      const response = await fetch(`http://localhost:8080/api/files/shared/${user?.userId}`);
+      const response = await fetch(`https://api-backend-spring.onrender.com/api/files/shared/${user?.userId}`);
       if (response.ok) {
         const data = await response.json();
         setSharedFiles(data);
@@ -87,7 +88,7 @@ export default function DashboardPage() {
     setUploading(true);
 
     try {
-      const response = await fetch('http://localhost:8080/api/files/upload', {
+      const response = await fetch('https://api-backend-spring.onrender.com/api/files/upload', {
         method: 'POST',
         body: formData,
       });
@@ -108,7 +109,7 @@ export default function DashboardPage() {
   const handleDelete = async (fileId: number) => {
     if (!confirm('Are you sure you want to delete this file?')) return;
     try {
-      const response = await fetch(`http://localhost:8080/api/files/${fileId}`, {
+      const response = await fetch(`https://api-backend-spring.onrender.com/api/files/${fileId}`, {
         method: 'DELETE',
       });
       if (response.ok) {
@@ -256,7 +257,7 @@ export default function DashboardPage() {
                       <button
                         onClick={async () => {
                           if (confirm("Remove this shared file?")) {
-                            await fetch(`http://localhost:8080/api/files/share/${file.shareId}`, { method: "DELETE" });
+                            await fetch(`https://api-backend-spring.onrender.com/api/files/share/${file.shareId}`, { method: "DELETE" });
                             await fetchSharedFiles();
                           }
                         }}
@@ -287,7 +288,7 @@ function ShareFileComponent({ userId, files, afterShare }: { userId: number; fil
   useEffect(() => { fetchUsers(); }, []);
   const fetchUsers = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/user/all');
+      const response = await fetch('https://api-backend-spring.onrender.com/api/user/all');
       if (response.ok) {
         const data = await response.json();
         setUsers(data.filter((u: any) => u.id !== userId));
@@ -302,7 +303,7 @@ function ShareFileComponent({ userId, files, afterShare }: { userId: number; fil
     }
     setResult('');
     try {
-      const resp = await fetch('http://localhost:8080/api/files/share', {
+      const resp = await fetch('https://api-backend-spring.onrender.com/api/files/share', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
